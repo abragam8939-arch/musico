@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Web Player</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify" style="color: #1DB954;"></i>
+                <span>Musico</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+            <div class="playlists">
+                <p class="section-title">PLAYLISTS</p>
+                <a href="#" class="playlist-item">Liked Songs</a>
+                <a href="#" class="playlist-item">Tamil Hits</a>
+                <a href="#" class="playlist-item">Workout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="nav-buttons">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <h1 class="page-title">Good Evening</h1>
+                
+                <div class="featured-cards">
+                    <div class="featured-card">
+                        <img src="images/cover1.png" alt="Tamil Hits">
+                        <span class="card-title">Tamil Hits</span>
+                        <button class="play-btn-overlay"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="featured-card">
+                        <img src="images/cover2.png" alt="Mass Tamilan">
+                        <span class="card-title">Mass Tamilan</span>
+                        <button class="play-btn-overlay"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+
+                <h2 class="section-heading">Your Top Songs</h2>
+                <div class="song-list" id="song-list">
+                    <!-- Songs will be injected here via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Player Bar -->
+    <footer class="player-bar">
+        <div class="now-playing" id="now-playing">
+            <!-- Now playing info injected here -->
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="control-btn" id="shuffle-btn"><i class="fas fa-random"></i></button>
+                <button class="control-btn" id="prev-btn"><i class="fas fa-step-backward"></i></button>
+                <button class="control-btn play-pause" id="play-pause-btn"><i class="fas fa-play-circle" id="play-icon"></i></button>
+                <button class="control-btn" id="next-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="control-btn" id="repeat-btn"><i class="fas fa-redo-alt"></i></button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+                <span class="time" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="extra-controls">
+            <button class="control-btn"><i class="fas fa-list-ul"></i></button>
+            <button class="control-btn"><i class="fas fa-desktop"></i></button>
+            <div class="volume-container">
+                <i class="fas fa-volume-up" id="volume-icon" style="color: var(--text-subdued); font-size: 14px;"></i>
+                <div class="progress-bar-bg volume-bar" id="volume-bar-container">
+                    <div class="progress-bar-fill" id="volume-bar"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
