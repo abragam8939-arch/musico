@@ -491,4 +491,20 @@ body {
 
 .volume-bar {
     width: 100%;
+} 
+@media (max-width: 768px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
 }
+
