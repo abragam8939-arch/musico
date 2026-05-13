@@ -3,324 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Musico</title>
-
-    <!-- Google Font -->
+    <title>Spotify Web Player</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<div class="app-container">
-
-    <!-- ================= SIDEBAR ================= -->
-
-    <aside class="sidebar">
-
-        <div class="logo">
-            <i class="fab fa-spotify"></i>
-            <span>Musico</span>
-        </div>
-
-        <nav class="nav-menu">
-
-            <a href="#" class="nav-item active">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
-            </a>
-
-            <a href="#" class="nav-item">
-                <i class="fas fa-search"></i>
-                <span>Search</span>
-            </a>
-
-            <a href="#" class="nav-item">
-                <i class="fas fa-book-open"></i>
-                <span>Your Library</span>
-            </a>
-
-        </nav>
-
-        <div class="playlists">
-
-            <p class="section-title">PLAYLISTS</p>
-
-            <a href="#" class="playlist-item">Liked Songs</a>
-            <a href="#" class="playlist-item">Tamil Hits</a>
-            <a href="#" class="playlist-item">Workout</a>
-            <a href="#" class="playlist-item">Mass BGM</a>
-            <a href="#" class="playlist-item">LoFi Tamil</a>
-
-        </div>
-
-    </aside>
-
-    <!-- ================= MAIN CONTENT ================= -->
-
-    <main class="main-content">
-
-        <!-- TOP BAR -->
-
-        <header class="top-bar">
-
-            <div class="nav-buttons">
-
-                <button class="nav-btn">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-
-                <button class="nav-btn">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify" style="color: #1DB954;"></i>
+                <span>Musico</span>
             </div>
-
-            <div class="user-profile">
-                <div class="avatar">
-                    <i class="fas fa-user"></i>
-                </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+            <div class="playlists">
+                <p class="section-title">PLAYLISTS</p>
+                <a href="#" class="playlist-item">Liked Songs</a>
+                <a href="#" class="playlist-item">Tamil Hits</a>
+                <a href="#" class="playlist-item">Workout</a>
             </div>
+        </aside>
 
-        </header>
-
-        <!-- CONTENT -->
-
-        <div class="content-wrapper">
-
-            <h1 class="page-title">Good Evening</h1>
-
-            <!-- FEATURED PLAYLISTS -->
-
-            <div class="featured-cards">
-
-                <div class="featured-card">
-
-                    <img src="images/cover1.png" alt="Tamil Hits">
-
-                    <span class="card-title">Tamil Hits</span>
-
-                    <button class="play-btn-overlay">
-                        <i class="fas fa-play"></i>
-                    </button>
-
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="nav-buttons">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
                 </div>
-
-                <div class="featured-card">
-
-                    <img src="images/cover2.png" alt="Mass Tamilan">
-
-                    <span class="card-title">Mass Tamilan</span>
-
-                    <button class="play-btn-overlay">
-                        <i class="fas fa-play"></i>
-                    </button>
-
+                <div class="user-profile">
+                    <div class="avatar"><i class="fas fa-user"></i></div>
                 </div>
+            </header>
 
-            </div>
-
-            <!-- TOP SONGS -->
-
-            <h2 class="section-heading">Your Top Songs</h2>
-
-            <div class="song-list">
-
-                <!-- SONG 1 -->
-
-                <div class="song-card">
-
-                    <div class="song-left">
-
-                        <img src="images/song1.png" alt="Song">
-
-                        <div>
-                            <p class="song-name">Arabic Kuthu</p>
-                            <p class="artist-name">Anirudh Ravichander</p>
-                        </div>
-
+            <div class="content-wrapper">
+                <h1 class="page-title">Good Evening</h1>
+                
+                <div class="featured-cards">
+                    <div class="featured-card">
+                        <img src="images/cover1.png" alt="Tamil Hits">
+                        <span class="card-title">Tamil Hits</span>
+                        <button class="play-btn-overlay"><i class="fas fa-play"></i></button>
                     </div>
-
-                    <p class="song-duration">4:32</p>
-
-                    <button class="song-play">
-                        <i class="fas fa-play"></i>
-                    </button>
-
-                </div>
-
-                <!-- SONG 2 -->
-
-                <div class="song-card">
-
-                    <div class="song-left">
-
-                        <img src="images/song2.png" alt="Song">
-
-                        <div>
-                            <p class="song-name">Hukum</p>
-                            <p class="artist-name">Jailer</p>
-                        </div>
-
+                    <div class="featured-card">
+                        <img src="images/cover2.png" alt="Mass Tamilan">
+                        <span class="card-title">Mass Tamilan</span>
+                        <button class="play-btn-overlay"><i class="fas fa-play"></i></button>
                     </div>
-
-                    <p class="song-duration">3:58</p>
-
-                    <button class="song-play">
-                        <i class="fas fa-play"></i>
-                    </button>
-
                 </div>
 
-                <!-- SONG 3 -->
-
-                <div class="song-card">
-
-                    <div class="song-left">
-
-                        <img src="images/song3.png" alt="Song">
-
-                        <div>
-                            <p class="song-name">Vaathi Coming</p>
-                            <p class="artist-name">Master</p>
-                        </div>
-
-                    </div>
-
-                    <p class="song-duration">4:01</p>
-
-                    <button class="song-play">
-                        <i class="fas fa-play"></i>
-                    </button>
-
+                <h2 class="section-heading">Your Top Songs</h2>
+                <div class="song-list" id="song-list">
+                    <!-- Songs will be injected here via JS -->
                 </div>
-
-                <!-- SONG 4 -->
-
-                <div class="song-card">
-
-                    <div class="song-left">
-
-                        <img src="images/song4.png" alt="Song">
-
-                        <div>
-                            <p class="song-name">Leo Bloody Sweet</p>
-                            <p class="artist-name">Leo</p>
-                        </div>
-
-                    </div>
-
-                    <p class="song-duration">3:45</p>
-
-                    <button class="song-play">
-                        <i class="fas fa-play"></i>
-                    </button>
-
-                </div>
-
             </div>
-
-        </div>
-
-    </main>
-
-</div>
-
-<!-- ================= PLAYER BAR ================= -->
-
-<footer class="player-bar">
-
-    <!-- NOW PLAYING -->
-
-    <div class="now-playing">
-
-        <div class="song-left">
-
-            <img src="images/song1.png" alt="Now Playing">
-
-            <div>
-                <p class="song-name">Arabic Kuthu</p>
-                <p class="artist-name">Anirudh</p>
-            </div>
-
-        </div>
-
+        </main>
     </div>
 
-    <!-- PLAYER CONTROLS -->
-
-    <div class="player-controls">
-
-        <div class="control-buttons">
-
-            <button class="control-btn">
-                <i class="fas fa-random"></i>
-            </button>
-
-            <button class="control-btn">
-                <i class="fas fa-step-backward"></i>
-            </button>
-
-            <button class="control-btn play-pause">
-                <i class="fas fa-play-circle"></i>
-            </button>
-
-            <button class="control-btn">
-                <i class="fas fa-step-forward"></i>
-            </button>
-
-            <button class="control-btn">
-                <i class="fas fa-redo-alt"></i>
-            </button>
-
+    <!-- Player Bar -->
+    <footer class="player-bar">
+        <div class="now-playing" id="now-playing">
+            <!-- Now playing info injected here -->
         </div>
 
-        <!-- PROGRESS -->
-
-        <div class="progress-container">
-
-            <span class="time">0:42</span>
-
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill"></div>
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="control-btn" id="shuffle-btn"><i class="fas fa-random"></i></button>
+                <button class="control-btn" id="prev-btn"><i class="fas fa-step-backward"></i></button>
+                <button class="control-btn play-pause" id="play-pause-btn"><i class="fas fa-play-circle" id="play-icon"></i></button>
+                <button class="control-btn" id="next-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="control-btn" id="repeat-btn"><i class="fas fa-redo-alt"></i></button>
             </div>
-
-            <span class="time">4:32</span>
-
-        </div>
-
-    </div>
-
-    <!-- EXTRA CONTROLS -->
-
-    <div class="extra-controls">
-
-        <button class="control-btn">
-            <i class="fas fa-list-ul"></i>
-        </button>
-
-        <button class="control-btn">
-            <i class="fas fa-desktop"></i>
-        </button>
-
-        <div class="volume-container">
-
-            <i class="fas fa-volume-up"></i>
-
-            <div class="progress-bar-bg volume-bar">
-                <div class="progress-bar-fill"></div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+                <span class="time" id="total-time">0:00</span>
             </div>
-
         </div>
 
-    </div>
+        <div class="extra-controls">
+            <button class="control-btn"><i class="fas fa-list-ul"></i></button>
+            <button class="control-btn"><i class="fas fa-desktop"></i></button>
+            <div class="volume-container">
+                <i class="fas fa-volume-up" id="volume-icon" style="color: var(--text-subdued); font-size: 14px;"></i>
+                <div class="progress-bar-bg volume-bar" id="volume-bar-container">
+                    <div class="progress-bar-fill" id="volume-bar"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
 
-</footer>
-
+    <script src="script.js"></script>
 </body>
 </html>
