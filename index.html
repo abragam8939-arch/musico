@@ -1,472 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Musico</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Musico</title>
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:'Poppins',sans-serif;
-    }
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    body{
-      background:#121212;
-      color:white;
-      overflow-x:hidden;
-    }
-
-    .container{
-      display:flex;
-      min-height:100vh;
-    }
-
-    /* SIDEBAR */
-
-    .sidebar{
-      width:260px;
-      background:black;
-      padding:25px 20px;
-      position:fixed;
-      top:0;
-      left:0;
-      height:100%;
-      overflow-y:auto;
-    }
-
-    .logo{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      margin-bottom:40px;
-    }
-
-    .logo i{
-      color:#1DB954;
-      font-size:40px;
-    }
-
-    .logo h1{
-      font-size:32px;
-    }
-
-    .menu{
-      list-style:none;
-    }
-
-    .menu li{
-      margin:25px 0;
-    }
-
-    .menu a{
-      color:#b3b3b3;
-      text-decoration:none;
-      font-size:18px;
-      display:flex;
-      align-items:center;
-      gap:15px;
-      transition:0.3s;
-    }
-
-    .menu a:hover{
-      color:white;
-    }
-
-    .playlist-title{
-      margin-top:40px;
-      margin-bottom:20px;
-      color:#b3b3b3;
-      font-size:14px;
-      letter-spacing:2px;
-    }
-
-    .playlist{
-      list-style:none;
-    }
-
-    .playlist li{
-      margin:18px 0;
-      color:#b3b3b3;
-      cursor:pointer;
-      transition:0.3s;
-    }
-
-    .playlist li:hover{
-      color:white;
-    }
-
-    /* MAIN CONTENT */
-
-    .main{
-      margin-left:260px;
-      width:100%;
-      padding:30px;
-    }
-
-    .topbar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:35px;
-    }
-
-    .search-box{
-      background:#242424;
-      padding:12px 18px;
-      border-radius:30px;
-      width:320px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .search-box input{
-      background:none;
-      border:none;
-      outline:none;
-      color:white;
-      width:100%;
-      font-size:15px;
-    }
-
-    .profile{
-      width:45px;
-      height:45px;
-      border-radius:50%;
-      background:#1DB954;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      font-weight:bold;
-      color:black;
-    }
-
-    /* BANNER */
-
-    .banner{
-      background:linear-gradient(to right,#1DB954,#1e90ff);
-      padding:35px;
-      border-radius:20px;
-      margin-bottom:40px;
-    }
-
-    .banner h2{
-      font-size:42px;
-      margin-bottom:10px;
-    }
-
-    .banner p{
-      font-size:16px;
-    }
-
-    /* SECTION */
-
-    .section-title{
-      font-size:28px;
-      margin-bottom:20px;
-      margin-top:20px;
-    }
-
-    .cards{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-      gap:22px;
-    }
-
-    .card{
-      background:#181818;
-      padding:18px;
-      border-radius:18px;
-      transition:0.3s;
-      cursor:pointer;
-    }
-
-    .card:hover{
-      background:#282828;
-      transform:translateY(-5px);
-    }
-
-    .card img{
-      width:100%;
-      border-radius:15px;
-      margin-bottom:15px;
-      height:180px;
-      object-fit:cover;
-    }
-
-    .card h3{
-      font-size:18px;
-      margin-bottom:8px;
-    }
-
-    .card p{
-      color:#b3b3b3;
-      font-size:14px;
-    }
-
-    /* PLAYER */
-
-    .player{
-      position:fixed;
-      bottom:0;
-      left:0;
-      width:100%;
-      background:#181818;
-      border-top:1px solid #333;
-      padding:15px 25px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
-
-    .song-info{
-      display:flex;
-      align-items:center;
-      gap:15px;
-    }
-
-    .song-info img{
-      width:55px;
-      height:55px;
-      border-radius:10px;
-      object-fit:cover;
-    }
-
-    .controls{
-      display:flex;
-      align-items:center;
-      gap:25px;
-      font-size:22px;
-    }
-
-    .controls i{
-      cursor:pointer;
-      transition:0.3s;
-    }
-
-    .controls i:hover{
-      color:#1DB954;
-    }
-
-    /* MOBILE */
-
-    @media(max-width:768px){
-
-      .sidebar{
-        width:80px;
-        padding:20px 10px;
-      }
-
-      .logo h1,
-      .menu span,
-      .playlist-title,
-      .playlist{
-        display:none;
-      }
-
-      .main{
-        margin-left:80px;
-        padding:20px;
-      }
-
-      .search-box{
-        width:180px;
-      }
-
-      .banner h2{
-        font-size:28px;
-      }
-
-      .player{
-        flex-direction:column;
-        gap:15px;
-        padding-bottom:20px;
-      }
-
-      .controls{
-        font-size:20px;
-      }
-    }
-
-  </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="container">
+<div class="app-container">
 
-    <!-- SIDEBAR -->
+    <!-- ================= SIDEBAR ================= -->
 
-    <div class="sidebar">
+    <aside class="sidebar">
 
-      <div class="logo">
-        <i class="fa-brands fa-spotify"></i>
-        <h1>Musico</h1>
-      </div>
+        <div class="logo">
+            <i class="fab fa-spotify"></i>
+            <span>Musico</span>
+        </div>
 
-      <ul class="menu">
-        <li>
-          <a href="#">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-          </a>
-        </li>
+        <nav class="nav-menu">
 
-        <li>
-          <a href="#">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <span>Search</span>
-          </a>
-        </li>
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
 
-        <li>
-          <a href="#">
-            <i class="fa-solid fa-book"></i>
-            <span>Your Library</span>
-          </a>
-        </li>
-      </ul>
+            <a href="#" class="nav-item">
+                <i class="fas fa-search"></i>
+                <span>Search</span>
+            </a>
 
-      <div class="playlist-title">
-        PLAYLISTS
-      </div>
+            <a href="#" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                <span>Your Library</span>
+            </a>
 
-      <ul class="playlist">
-        <li>Liked Songs</li>
-        <li>Tamil Hits</li>
-        <li>Workout</li>
-        <li>LoFi Songs</li>
-        <li>Mass BGM</li>
-      </ul>
+        </nav>
+
+        <div class="playlists">
+
+            <p class="section-title">PLAYLISTS</p>
+
+            <a href="#" class="playlist-item">Liked Songs</a>
+            <a href="#" class="playlist-item">Tamil Hits</a>
+            <a href="#" class="playlist-item">Workout</a>
+            <a href="#" class="playlist-item">Mass BGM</a>
+            <a href="#" class="playlist-item">LoFi Tamil</a>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="top-bar">
+
+            <div class="nav-buttons">
+
+                <button class="nav-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <button class="nav-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+
+        <div class="content-wrapper">
+
+            <h1 class="page-title">Good Evening</h1>
+
+            <!-- FEATURED PLAYLISTS -->
+
+            <div class="featured-cards">
+
+                <div class="featured-card">
+
+                    <img src="images/cover1.png" alt="Tamil Hits">
+
+                    <span class="card-title">Tamil Hits</span>
+
+                    <button class="play-btn-overlay">
+                        <i class="fas fa-play"></i>
+                    </button>
+
+                </div>
+
+                <div class="featured-card">
+
+                    <img src="images/cover2.png" alt="Mass Tamilan">
+
+                    <span class="card-title">Mass Tamilan</span>
+
+                    <button class="play-btn-overlay">
+                        <i class="fas fa-play"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TOP SONGS -->
+
+            <h2 class="section-heading">Your Top Songs</h2>
+
+            <div class="song-list">
+
+                <!-- SONG 1 -->
+
+                <div class="song-card">
+
+                    <div class="song-left">
+
+                        <img src="images/song1.png" alt="Song">
+
+                        <div>
+                            <p class="song-name">Arabic Kuthu</p>
+                            <p class="artist-name">Anirudh Ravichander</p>
+                        </div>
+
+                    </div>
+
+                    <p class="song-duration">4:32</p>
+
+                    <button class="song-play">
+                        <i class="fas fa-play"></i>
+                    </button>
+
+                </div>
+
+                <!-- SONG 2 -->
+
+                <div class="song-card">
+
+                    <div class="song-left">
+
+                        <img src="images/song2.png" alt="Song">
+
+                        <div>
+                            <p class="song-name">Hukum</p>
+                            <p class="artist-name">Jailer</p>
+                        </div>
+
+                    </div>
+
+                    <p class="song-duration">3:58</p>
+
+                    <button class="song-play">
+                        <i class="fas fa-play"></i>
+                    </button>
+
+                </div>
+
+                <!-- SONG 3 -->
+
+                <div class="song-card">
+
+                    <div class="song-left">
+
+                        <img src="images/song3.png" alt="Song">
+
+                        <div>
+                            <p class="song-name">Vaathi Coming</p>
+                            <p class="artist-name">Master</p>
+                        </div>
+
+                    </div>
+
+                    <p class="song-duration">4:01</p>
+
+                    <button class="song-play">
+                        <i class="fas fa-play"></i>
+                    </button>
+
+                </div>
+
+                <!-- SONG 4 -->
+
+                <div class="song-card">
+
+                    <div class="song-left">
+
+                        <img src="images/song4.png" alt="Song">
+
+                        <div>
+                            <p class="song-name">Leo Bloody Sweet</p>
+                            <p class="artist-name">Leo</p>
+                        </div>
+
+                    </div>
+
+                    <p class="song-duration">3:45</p>
+
+                    <button class="song-play">
+                        <i class="fas fa-play"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ================= PLAYER BAR ================= -->
+
+<footer class="player-bar">
+
+    <!-- NOW PLAYING -->
+
+    <div class="now-playing">
+
+        <div class="song-left">
+
+            <img src="images/song1.png" alt="Now Playing">
+
+            <div>
+                <p class="song-name">Arabic Kuthu</p>
+                <p class="artist-name">Anirudh</p>
+            </div>
+
+        </div>
 
     </div>
 
-    <!-- MAIN -->
+    <!-- PLAYER CONTROLS -->
 
-    <div class="main">
+    <div class="player-controls">
 
-      <div class="topbar">
+        <div class="control-buttons">
 
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" placeholder="Search songs...">
+            <button class="control-btn">
+                <i class="fas fa-random"></i>
+            </button>
+
+            <button class="control-btn">
+                <i class="fas fa-step-backward"></i>
+            </button>
+
+            <button class="control-btn play-pause">
+                <i class="fas fa-play-circle"></i>
+            </button>
+
+            <button class="control-btn">
+                <i class="fas fa-step-forward"></i>
+            </button>
+
+            <button class="control-btn">
+                <i class="fas fa-redo-alt"></i>
+            </button>
+
         </div>
 
-        <div class="profile">
-          A
+        <!-- PROGRESS -->
+
+        <div class="progress-container">
+
+            <span class="time">0:42</span>
+
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill"></div>
+            </div>
+
+            <span class="time">4:32</span>
+
         </div>
-
-      </div>
-
-      <!-- BANNER -->
-
-      <div class="banner">
-        <h2>Good Evening</h2>
-        <p>Enjoy your favourite Tamil songs 🎵</p>
-      </div>
-
-      <!-- TRENDING -->
-
-      <h2 class="section-title">Trending Songs</h2>
-
-      <div class="cards">
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800" alt="">
-          <h3>Arabic Kuthu</h3>
-          <p>Beast • Anirudh</p>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=800" alt="">
-          <h3>Hukum</h3>
-          <p>Jailer • Anirudh</p>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=800" alt="">
-          <h3>Vaathi Coming</h3>
-          <p>Master • Anirudh</p>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?q=80&w=800" alt="">
-          <h3>Leo Bloody Sweet</h3>
-          <p>Leo • Anirudh</p>
-        </div>
-
-      </div>
-
-      <!-- RECENT -->
-
-      <h2 class="section-title">Recently Played</h2>
-
-      <div class="cards">
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=800" alt="">
-          <h3>Naa Ready</h3>
-          <p>Leo • Vijay</p>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800" alt="">
-          <h3>Ordinary Person</h3>
-          <p>Leo • Anirudh</p>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?q=80&w=800" alt="">
-          <h3>Kannazhaga</h3>
-          <p>3 • Dhanush</p>
-        </div>
-
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800" alt="">
-          <h3>Vikram Title Track</h3>
-          <p>Vikram • Anirudh</p>
-        </div>
-
-      </div>
 
     </div>
 
-  </div>
+    <!-- EXTRA CONTROLS -->
 
-  <!-- PLAYER -->
+    <div class="extra-controls">
 
-  <div class="player">
+        <button class="control-btn">
+            <i class="fas fa-list-ul"></i>
+        </button>
 
-    <div class="song-info">
-      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800" alt="">
-      <div>
-        <h4>Arabic Kuthu</h4>
-        <p style="color:#b3b3b3;font-size:14px;">Anirudh</p>
-      </div>
+        <button class="control-btn">
+            <i class="fas fa-desktop"></i>
+        </button>
+
+        <div class="volume-container">
+
+            <i class="fas fa-volume-up"></i>
+
+            <div class="progress-bar-bg volume-bar">
+                <div class="progress-bar-fill"></div>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="controls">
-      <i class="fa-solid fa-backward"></i>
-      <i class="fa-solid fa-circle-play"></i>
-      <i class="fa-solid fa-forward"></i>
-    </div>
-
-    <div>
-      🎵 Playing
-    </div>
-
-  </div>
+</footer>
 
 </body>
 </html>
